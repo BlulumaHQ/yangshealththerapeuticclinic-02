@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PageHero from '@/components/PageHero';
 import SectionHeading from '@/components/SectionHeading';
-import massageImg from '@/assets/massage.jpg';
+import massageImg from '@/assets/yangs-health-massage-01.webp';
 import sealsImg from '@/assets/rmt-cmt-seals.png';
 
 const fadeUp = {
@@ -16,10 +16,10 @@ const RMT = () => {
   const techniques = [
     { en: 'Swedish Relaxation', zh: '瑞典式放松按摩' },
     { en: 'Deep Tissue Work', zh: '深层组织按摩' },
-    { en: 'Trigger-Point Release', zh: '触发点释放' },
+    { en: 'Trigger-Point Release', zh: '激痛点松解' },
     { en: 'Myofascial Release', zh: '筋膜松解' },
     { en: 'Neuromuscular Therapy', zh: '神经肌肉疗法' },
-    { en: 'Hydrotherapy', zh: '水疗' },
+    { en: 'Hydrotherapy', zh: '水疗法（冷热敷）' },
   ];
 
   return (
@@ -44,7 +44,7 @@ const RMT = () => {
               <p className="font-body text-muted-foreground leading-relaxed mb-6">
                 {t(
                   'Registered Massage Therapy involves the manipulation of soft tissues including muscles, connective tissues, tendons, ligaments, and joints. Our RMT treatments are designed to alleviate stress, reduce chronic pain, and restore your body\'s natural balance.',
-                  '注册按摩治疗包括对软组织的操作，包括肌肉、结缔组织、肌腱、韧带和关节。我们的RMT治疗旨在缓解压力、减少慢性疼痛，并恢复身体的自然平衡。'
+                  '注册按摩治疗针对身体软组织进行手法调理，包括肌肉、结缔组织、肌腱、韧带和关节。可帮助缓解压力、减轻慢性疼痛，让身体恢复平衡。'
                 )}
               </p>
               <img src={sealsImg} alt="RMT and CMT Certification Seals" className="h-14 object-contain" />
@@ -85,7 +85,7 @@ const RMT = () => {
         <div className="container mx-auto px-4">
           <SectionHeading
             subtitle={{ en: 'RMT Rates', zh: 'RMT价格' }}
-            title={{ en: 'Pricing', zh: '价格表' }}
+            title={{ en: 'Pricing', zh: '价目表' }}
             light
           />
           <motion.div
@@ -96,7 +96,7 @@ const RMT = () => {
             className="max-w-lg mx-auto border border-dark-section-foreground/20 p-8"
           >
             <p className="text-dark-section-foreground/60 text-xs font-body mb-6 tracking-wider uppercase text-center">
-              {t('All prices include GST', '所有价格包含GST')}
+              {t('All prices include GST', '以上价格均已含 GST')}
             </p>
             <div className="space-y-4">
               {[
@@ -115,7 +115,7 @@ const RMT = () => {
               <p className="text-dark-section-foreground/70 font-body text-sm leading-relaxed">
                 {t(
                   'Coverage: MSP ($23/visit, 10 visits/year), WCB, ICBC, Extended Health Insurance accepted.',
-                  '保险覆盖：MSP（$23/次，10次/年）、WCB、ICBC、延伸医疗保险。'
+                  '可用保险：MSP（每次 $23，每年最多 10 次）、WorkSafeBC、ICBC、补充医疗保险。'
                 )}
               </p>
             </div>

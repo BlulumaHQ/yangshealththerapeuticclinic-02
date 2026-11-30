@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PageHero from '@/components/PageHero';
-import heroImg from '@/assets/hero-spa.jpg';
+import heroImg from '@/assets/yangs-health-hero-01.webp';
 import parkerPlaceMap from '@/assets/parker-place-map.jpg';
 
 const fadeUp = {
@@ -28,7 +28,7 @@ const Contact = () => {
             {/* Contact Details */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
               <p className="text-gold text-sm tracking-[0.3em] uppercase font-body mb-3">
-                {t('Visit Us', '来访我们')}
+                {t('Visit Us', '到店指南')}
               </p>
               <h2 className="font-display text-3xl md:text-4xl text-foreground mb-8">
                 {t('Get in Touch', '联系方式')}
@@ -42,7 +42,7 @@ const Contact = () => {
                   <div>
                     <h4 className="font-display text-lg text-foreground mb-1">{t('Address', '地址')}</h4>
                     <p className="font-body text-muted-foreground text-sm">
-                      Parker Place ({t('列治文百家店', '列治文百家店')})<br />
+                      Parker Place ({t('Parker Place', '列治文百家店')})<br />
                       Unit 1140 - 4380 No. 3 Road<br />
                       Richmond, BC V6X 3V7
                     </p>
@@ -123,7 +123,7 @@ const Contact = () => {
       <section className="py-20 lg:py-28">
         <div className="container mx-auto px-4 text-center">
           <p className="text-gold text-sm tracking-[0.3em] uppercase font-body mb-3">
-            {t('Inside Parker Place', '百家店内部')}
+            {t('Inside Parker Place', '商场内位置')}
           </p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-8 gold-underline pb-4">
             {t('Mall Directory', '商场平面图')}
@@ -131,7 +131,7 @@ const Contact = () => {
           <p className="font-body text-muted-foreground mb-8 max-w-2xl mx-auto">
             {t(
               'We are located at Unit 1140 on the Lower Level of Parker Place. Look for the blue marker on the map below.',
-              '我们位于百家店下层1140号单元。请在下方地图上寻找蓝色标记。'
+              '我们在百家店商场下层 1140 号铺位，见下图蓝色标记。'
             )}
           </p>
           <img
@@ -146,7 +146,7 @@ const Contact = () => {
       <section className="bg-gold py-6">
         <div className="container mx-auto px-4 text-center">
           <p className="font-body text-sm md:text-base tracking-widest uppercase text-accent-foreground font-semibold">
-            MSP · WCB · ICBC · {t('Extended Medical Insurance Accepted', '接受延伸医疗保险')}
+            MSP · WCB · ICBC · {t('Extended Medical Insurance Accepted', '接受补充医疗保险')}
           </p>
         </div>
       </section>

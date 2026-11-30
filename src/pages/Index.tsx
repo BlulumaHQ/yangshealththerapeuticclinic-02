@@ -3,15 +3,15 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import SectionHeading from '@/components/SectionHeading';
-import heroImg from '@/assets/hero-spa.jpg';
-import acupunctureImg from '@/assets/acupuncture.jpg';
-import massageImg from '@/assets/massage.jpg';
-import cuppingImg from '@/assets/cupping.jpg';
-import moxibustionImg from '@/assets/moxibustion.jpg';
-import reflexologyImg from '@/assets/reflexology.jpg';
-import guashaImg from '@/assets/guasha.jpg';
+import heroImg from '@/assets/yangs-health-hero-01.webp';
+import acupunctureImg from '@/assets/yangs-health-acupuncture-01.webp';
+import massageImg from '@/assets/yangs-health-massage-01.webp';
+import cuppingImg from '@/assets/yangs-health-cupping-01.webp';
+import moxibustionImg from '@/assets/yangs-health-moxibustion-01.webp';
+import reflexologyImg from '@/assets/yangs-health-reflexology-01.webp';
+import guashaImg from '@/assets/yangs-health-guasha-01.webp';
 import sealsImg from '@/assets/rmt-cmt-seals.png';
-import aboutBgImg from '@/assets/about-bg.jpg';
+import aboutBgImg from '@/assets/yangs-health-about-01.webp';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -45,10 +45,10 @@ const HeroWithForm = ({ t, heroImg }: { t: (en: string, zh: string) => string; h
               {t('Years of Experience', '多年经验')}
             </motion.p>
             <motion.h1 variants={fadeUp} className="font-display text-4xl md:text-5xl lg:text-6xl text-dark-section-foreground leading-tight mb-6">
-              {t('A Lifetime of Relaxation', '一生的放松享受')}
+              {t('A Lifetime of Relaxation', '一辈子的轻松自在')}
             </motion.h1>
             <motion.p variants={fadeUp} className="text-dark-section-foreground/80 font-body text-lg mb-4">
-              {t('Our hand let you really feel better! Integrating Traditional Chinese Medicine with Western therapy.', '我们的双手让您真正感受更好！融合传统中医与西方疗法。')}
+              {t('Our hand let you really feel better! Integrating Traditional Chinese Medicine with Western therapy.', '用我们的双手，让您真正舒服起来。中医与西方疗法相结合。')}
             </motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mt-8">
               <Link to="/contact" className="bg-gold text-accent-foreground px-8 py-3 font-body text-sm tracking-widest uppercase hover:bg-gold-light transition-colors">
@@ -91,11 +91,11 @@ const HeroWithForm = ({ t, heroImg }: { t: (en: string, zh: string) => string; h
                 </select>
                 <textarea placeholder={t('Your Message (Optional)', '留言（选填）')} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={3} className="w-full px-4 py-3 bg-muted border border-border text-foreground text-sm font-body placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors resize-none" />
                 <button type="submit" className="w-full bg-gold text-accent-foreground py-3 font-body text-sm tracking-widest uppercase hover:bg-gold-light transition-colors">
-                  {t('Send Request', '发送请求')}
+                  {t('Send Request', '提交预约')}
                 </button>
               </form>
               <p className="text-muted-foreground text-xs font-body text-center mt-4">
-                {t('Or call us directly at ', '或直接致电 ')}<a href="tel:6042854968" className="text-gold hover:underline">(604) 285-4968</a>
+                {t('Or call us directly at ', '或直接拨打 ')}<a href="tel:6042854968" className="text-gold hover:underline">(604) 285-4968</a>
               </p>
             </div>
           </motion.div>
@@ -126,7 +126,7 @@ const Index = () => {
       <section className="bg-gold py-4">
         <div className="container mx-auto px-4 text-center">
           <p className="font-body text-sm md:text-base tracking-widest uppercase text-accent-foreground font-semibold">
-            MSP · WCB · ICBC · {t('Extended Medical Insurance Accepted', '接受延伸医疗保险')}
+            MSP · WCB · ICBC · {t('Extended Medical Insurance Accepted', '接受补充医疗保险')}
           </p>
         </div>
       </section>
@@ -145,18 +145,18 @@ const Index = () => {
                 {t('About Our Clinic', '关于诊所')}
               </p>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-                {t('Experience the Healing Arts', '体验治愈之道')}
+                {t('Experience the Healing Arts', '中西结合，对症调理')}
               </h2>
               <p className="font-body text-muted-foreground leading-relaxed mb-6">
                 {t(
                   'Located in the Parker Place mall in central Richmond, Yang\'s Health Therapeutic Clinic is easily accessible via car or the Canada Line. We combine ancient Chinese medical wisdom with modern Western physical therapy techniques, focusing on predicting and healing pain.',
-                  '百医堂中医诊所位于列治文中心的百家店商场内，交通便利，可驾车或乘坐加拿大线前往。我们将古老的中医智慧与现代西方物理治疗技术相结合，专注于疼痛的预防和治疗。'
+                  '百医堂中医诊所位于列治文中心的百家店商场内，交通便利，自驾或乘坐天车加拿大线（Canada Line）均可到达。我们将传统中医与西方物理治疗技术相结合，专注于疼痛的预防和治疗。'
                 )}
               </p>
               <p className="font-body text-muted-foreground leading-relaxed mb-8">
                 {t(
                   'Our team has extensive experience treating disc herniation, frozen shoulder, thoracic outlet syndrome, sciatic nerve lesions, whiplash, headaches, and sports injuries.',
-                  '我们的团队在治疗椎间盘突出、肩周炎、胸廓出口综合征、坐骨神经损伤、挥鞭伤、头痛和运动损伤方面拥有丰富经验。'
+                  '我们的团队在治疗椎间盘突出、肩周炎、胸廓出口综合征、坐骨神经损伤、挥鞭伤、头痛和运动损伤等方面经验丰富。'
                 )}
               </p>
               <img src={sealsImg} alt="RMT and CMT Certification Seals" className="h-16 object-contain" />
@@ -170,13 +170,13 @@ const Index = () => {
             >
               <img
                 src={aboutBgImg}
-                alt="Zen wellness atmosphere"
+                alt="Acupuncture supplies"
                 className="w-full h-[500px] object-cover"
               />
               <div className="absolute -bottom-6 -left-6 bg-navy p-6 hidden lg:block">
                 <p className="font-display text-3xl text-gold">20+</p>
                 <p className="text-primary-foreground text-sm font-body tracking-wider uppercase">
-                  {t('Years Experience', '年经验')}
+                  {t('Years Experience', '年临床经验')}
                 </p>
               </div>
             </motion.div>
@@ -223,8 +223,8 @@ const Index = () => {
       <section className="section-dark py-20 lg:py-28">
         <div className="container mx-auto px-4">
           <SectionHeading
-            subtitle={{ en: 'Transparent Pricing', zh: '透明定价' }}
-            title={{ en: 'Our Rates', zh: '价格表' }}
+            subtitle={{ en: 'Transparent Pricing', zh: '明码标价' }}
+            title={{ en: 'Our Rates', zh: '价目表' }}
             light
           />
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -274,7 +274,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="flex justify-between items-center border-b border-dark-section-foreground/10 pb-3">
                   <span className="text-dark-section-foreground/80 font-body text-sm">
-                    {t('Standard Rate (per hour)', '标准费率（每小时）')}
+                    {t('Standard Rate (per hour)', '标准收费（每小时）')}
                   </span>
                   <span className="text-gold font-display text-xl">$65.00</span>
                 </div>
@@ -282,15 +282,15 @@ const Index = () => {
               <p className="text-dark-section-foreground/60 font-body text-sm mt-6 leading-relaxed">
                 {t(
                   'Patients can combine 2–3 treatments (e.g., Acupuncture + Cupping) in one session.',
-                  '患者可以在一次疗程中组合2-3种治疗（例如针灸+拔罐）。'
+                  '每次可搭配 2–3 种疗法（如针灸 + 拔罐）。'
                 )}
               </p>
               <div className="mt-8 bg-navy/50 p-4">
-                <h4 className="text-gold font-display text-lg mb-2">{t('ICBC Coverage', 'ICBC保险')}</h4>
+                <h4 className="text-gold font-display text-lg mb-2">{t('ICBC Coverage', 'ICBC 车险')}</h4>
                 <p className="text-dark-section-foreground/70 font-body text-sm leading-relaxed">
                   {t(
                     '24 sessions of Acupuncture & RMT within 12 weeks post-accident. $0 user fee, no doctor referral required.',
-                    '事故后12周内24次针灸和RMT治疗。$0费用，无需医生转介。'
+                    '车祸后 12 周内可享 24 次针灸 / RMT 治疗，个人零付费，无需医生转介。'
                   )}
                 </p>
               </div>
@@ -308,7 +308,7 @@ const Index = () => {
         <div className="absolute inset-0 hero-overlay" />
         <div className="relative z-10 container mx-auto px-4 text-center">
           <p className="text-gold text-sm tracking-[0.3em] uppercase font-body mb-4">
-            {t('Ready to Feel Better?', '准备好感受更好了吗？')}
+            {t('Ready to Feel Better?', '身体不舒服？')}
           </p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-dark-section-foreground mb-8">
             {t('Book Your Visit Today', '立即预约就诊')}
@@ -318,13 +318,13 @@ const Index = () => {
               href="tel:6042854968"
               className="bg-gold text-accent-foreground px-8 py-3 font-body text-sm tracking-widest uppercase hover:bg-gold-light transition-colors"
             >
-              {t('Call Now: (604) 285-4968', '立即拨打: (604) 285-4968')}
+              {t('Call Now: (604) 285-4968', '立即拨打：(604) 285-4968')}
             </a>
             <Link
               to="/contact"
               className="border border-dark-section-foreground/50 text-dark-section-foreground px-8 py-3 font-body text-sm tracking-widest uppercase hover:border-gold hover:text-gold transition-colors"
             >
-              {t('Get Directions', '获取路线')}
+              {t('Get Directions', '导航前往')}
             </Link>
           </div>
         </div>

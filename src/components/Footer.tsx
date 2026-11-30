@@ -16,7 +16,7 @@ const Footer = () => {
             <p className="mt-4 text-dark-section-foreground/70 text-sm max-w-xs font-body">
               {t(
                 'Integrating Traditional Chinese Medicine with Western therapy for your optimal health.',
-                '融合传统中医与西方疗法，为您的健康保驾护航。'
+                '中西结合，守护您的健康。'
               )}
             </p>
           </div>
@@ -56,7 +56,7 @@ const Footer = () => {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-dark-section-foreground/70 font-body">
                   <Clock className="w-4 h-4 text-gold flex-shrink-0" />
-                  {t('Mon–Sun: 10:00am – 7:00pm', '周一至周日: 10:00am – 7:00pm')}
+                  {t('Mon–Sun: 10:00am – 7:00pm', '周一至周日 10:00–19:00')}
                 </div>
               </div>
             </div>
