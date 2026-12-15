@@ -9,7 +9,7 @@ const Footer = () => {
   return (
     <footer className="section-dark">
       <div className="container mx-auto px-4 py-16">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-12">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-12">
           {/* Left: Logo */}
           <div className="flex-shrink-0">
             <img src={logoWhite} alt="Yang's Health Therapeutic Clinic" className="h-16 object-contain" />
@@ -22,7 +22,7 @@ const Footer = () => {
           </div>
 
           {/* Center spacer - minimum 75px */}
-          <div className="hidden md:block min-w-[75px] flex-grow" />
+          <div className="hidden lg:block min-w-[75px] flex-grow" />
 
           {/* Right: Nav + Contact */}
           <div className="flex flex-col sm:flex-row gap-12">
