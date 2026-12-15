@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import SectionHeading from '@/components/SectionHeading';
+import HomeHero from '@/components/HomeHero';
 import heroImg from '@/assets/yangs-health-hero-01.webp';
 import acupunctureImg from '@/assets/yangs-health-acupuncture-01.webp';
 import massageImg from '@/assets/yangs-health-massage-01.webp';
@@ -18,7 +19,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
 };
 
-const HeroWithForm = ({ t, heroImg }: { t: (en: string, zh: string) => string; heroImg: string }) => {
+const BookingSection = ({ t }: { t: (en: string, zh: string) => string }) => {
   const [formData, setFormData] = useState({ name: '', phone: '', email: '', service: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
@@ -30,35 +31,18 @@ const HeroWithForm = ({ t, heroImg }: { t: (en: string, zh: string) => string; h
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center scale-105" style={{ backgroundImage: `url(${heroImg})` }} />
-      <div className="absolute inset-0 hero-overlay" />
-      <div className="relative z-10 container mx-auto px-4 py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left - Text */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.2 } } }}
-          >
-            <motion.p variants={fadeUp} className="text-gold text-sm tracking-[0.3em] uppercase font-body mb-4">
-              {t('Years of Experience', '多年经验')}
-            </motion.p>
-            <motion.h1 variants={fadeUp} className="font-display text-4xl md:text-5xl lg:text-6xl text-dark-section-foreground leading-tight mb-6">
-              {t('A Lifetime of Relaxation', '一辈子的轻松自在')}
-            </motion.h1>
-            <motion.p variants={fadeUp} className="text-dark-section-foreground/80 font-body text-lg mb-4">
-              {t('Our hand let you really feel better! Integrating Traditional Chinese Medicine with Western therapy.', '用我们的双手，让您真正舒服起来。中医与西方疗法相结合。')}
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mt-8">
-              <Link to="/contact" className="bg-gold text-accent-foreground px-8 py-3 font-body text-sm tracking-widest uppercase hover:bg-gold-light transition-colors">
-                {t('Book Your Visit', '预约就诊')}
-              </Link>
-              <Link to="/about" className="border border-dark-section-foreground/50 text-dark-section-foreground px-8 py-3 font-body text-sm tracking-widest uppercase hover:border-gold hover:text-gold transition-colors">
-                {t('Learn More', '了解更多')}
-              </Link>
-            </motion.div>
-          </motion.div>
+    <section className="py-16 lg:py-20 bg-dark-section">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <p className="text-gold text-sm tracking-[0.3em] uppercase font-body mb-4">{t('Appointments', '预约')}</p>
+            <h2 className="font-display text-3xl md:text-5xl text-dark-section-foreground leading-tight mb-5">
+              {t('Our hands let you really feel better.', '用我们的双手，让您真正舒服起来。')}
+            </h2>
+            <p className="text-dark-section-foreground/75 font-body text-lg">
+              {t('Tell us what is bothering you and we will find a time that works.', '告诉我们您哪里不舒服，我们会为您安排合适的时间。')}
+            </p>
+          </div>
 
           {/* Right - Contact Form */}
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
@@ -120,7 +104,7 @@ const Index = () => {
   return (
     <div>
       {/* Hero */}
-      <HeroWithForm t={t} heroImg={heroImg} />
+      <HomeHero />
 
       {/* Insurance Banner */}
       <section className="bg-gold py-4">
@@ -130,6 +114,9 @@ const Index = () => {
           </p>
         </div>
       </section>
+
+      {/* Booking form (moved out of the hero) */}
+      <BookingSection t={t} />
 
       {/* About Intro */}
       <section className="py-20 lg:py-28 bg-cream">
