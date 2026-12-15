@@ -6,9 +6,11 @@ import massageImg from "@/assets/yangs-health-hero-01.webp";
 import acupunctureImg from "@/assets/yangs-health-acupuncture-01.webp";
 import cuppingImg from "@/assets/yangs-health-cupping-01.webp";
 
-// H04 Split Screen. The navy header (~80px) overlays the hero, so the panel copy keeps a top offset.
+// H04 Split Screen. The see-through navy header (80px) runs over the hero, so every target below adds 80px
+// and the panel copy keeps a top offset. Phone max(440, min(560, 100svh-80-120)) + 80 · tablet portrait min(70svh, 640) + 80 ·
+// laptop/desktop min(80svh, 750, 100svh-80-64) + 80, never below 460 + 80.
 const HERO_H =
-  "h-[max(480px,min(600px,calc(100svh-90px)))] md:h-[min(72svh,680px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-70px)))]";
+  "h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[calc(min(70svh,640px)+80px)] lg:h-[max(540px,min(calc(80svh+80px),830px,calc(100svh-64px)))]";
 
 type Cta = { label: string; to?: string; href?: string };
 const btnSolid = "bg-gold text-accent-foreground px-7 py-3 font-body text-sm tracking-widest uppercase hover:bg-gold-light transition-colors";
@@ -30,14 +32,14 @@ function Panel({ eyebrow, title, body, main = false, primary, secondary, index, 
         style={solid ? { boxShadow: "inset -1px 0 0 hsl(var(--gold) / .55)" } : undefined}
       />
       <div className="container relative mx-auto flex h-full px-4">
-        <div className="flex w-full flex-col justify-center gap-5 pt-20 lg:w-[48%] lg:pr-12">
+        <div className="flex w-full flex-col justify-center gap-4 pb-14 pt-24 md:gap-5 lg:w-[48%] lg:pr-12 [@media(max-height:760px)]:gap-3">
           <p data-hero-in className="flex items-center gap-4 font-body text-xs uppercase tracking-[0.3em] text-gold md:text-sm">
             <span className="font-display text-2xl normal-case tracking-normal text-gold-light">{index}</span>
             <span className="h-px w-10 bg-gold/60" />
             {eyebrow}
           </p>
-          <H data-hero-title className="font-display text-[clamp(38px,5vw,68px)] leading-[1.05] text-primary-foreground">{title}</H>
-          <p data-hero-in className="max-w-[480px] font-body text-base leading-relaxed text-primary-foreground/80 md:text-lg">{body}</p>
+          <H data-hero-title className="font-display text-[clamp(34px,min(5vw,8svh),68px)] leading-[1.05] text-primary-foreground">{title}</H>
+          <p data-hero-in className="max-w-[480px] font-body text-base leading-relaxed text-primary-foreground/80 md:text-lg [@media(max-height:700px)]:hidden">{body}</p>
           <div data-hero-in className="flex flex-wrap gap-3 pt-2">
             <CtaLink c={primary} cls={btnSolid} />
             {secondary && <CtaLink c={secondary} cls={btnLine} />}
