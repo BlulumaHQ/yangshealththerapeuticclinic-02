@@ -124,7 +124,7 @@ export function Hero() {
           <MeridianChart zone={zone} onZone={setZone} className="h-full w-full cursor-crosshair" />
         </div>
         <div className={`${copyCol} lg:w-[40%]`}>
-          <p data-in className="label text-cobalt"><span className="max-sm:hidden">{FACTS.zhName} · </span>{t({ en: "Richmond, BC", zh: "列治文" })}</p>
+          <p data-in className="label text-cobalt"><span className="max-sm:hidden">{FACTS.zhName} · </span><span className="sm:hidden">{t({ en: "Acupuncture & RMT · ", zh: "针灸与注册按摩 · " })}</span>{t({ en: "Richmond, BC", zh: "列治文" })}</p>
           <h1 className="mt-3 text-[34px] md:mt-4 md:text-[44px] lg:text-[clamp(44px,min(4.3vw,8svh),68px)] [[data-lang=zh]_&]:text-[32px] md:[[data-lang=zh]_&]:text-[40px] lg:[[data-lang=zh]_&]:text-[clamp(38px,min(3.5vw,6.8svh),56px)]">
             <span className="block overflow-hidden pb-[0.06em]"><span data-line className="block">{t({ en: "Find the point.", zh: "找准穴位，" })}</span></span>
             <span className="block overflow-hidden pb-[0.08em]"><span data-line className="block italic text-cobalt [[data-lang=zh]_&]:not-italic">{t({ en: "Ease the pain.", zh: "缓解疼痛。" })}</span></span>

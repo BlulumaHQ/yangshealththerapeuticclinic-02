@@ -120,7 +120,7 @@ function Cabinet() {
           {SERVICES.map((s, i) => {
             const on = open === s.id;
             return (
-              <li key={s.id} className={`drawer ${on ? "is-open" : ""}`} onMouseEnter={() => setOpen(s.id)} onMouseLeave={() => setOpen((o) => (o === s.id ? null : o))}>
+              <li key={s.id} className={`drawer ${on ? "is-open max-lg:col-span-2" : ""}`} onMouseEnter={() => setOpen(s.id)} onMouseLeave={() => setOpen((o) => (o === s.id ? null : o))}>
                 <button className="drawer-front" aria-expanded={on} aria-controls={`dr-${s.id}`} onClick={() => setOpen((o) => (o === s.id ? null : s.id))}>
                   <span className="plate">
                     <span className="font-zh text-[28px] leading-none text-night md:text-[34px]">{s.zh}</span>
@@ -230,7 +230,7 @@ function Visit() {
               <Seal className="h-14 w-14 shrink-0" />
               <div>
                 <p className="font-display text-[26px] leading-tight text-night [[data-lang=zh]_&]:font-zh">{t({ en: "Book an appointment", zh: "预约咨询" })}</p>
-                <p className="text-[15px] text-slate">{t({ en: "Tell us what is bothering you and we will find a time.", zh: "告诉我们您哪里不舒服，我们会为您安排时间。" })}</p>
+                <p className="text-[15px] text-slate">{t({ en: "Leave your details and we will find a time.", zh: "留下联系方式，我们会为您安排时间。" })}</p>
               </div>
             </div>
             {state === "done" ? (
